@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Read each `--agy-*` setting from an environment variable when it is not given on the command line, such as `PI_AGY_MODE` for `--agy-mode`, for hosts that run Pi in their own process.
+
 ## 0.2.2 (2026-11-29)
 
 ### Fixed

@@ -35,11 +35,21 @@ export function registerFlags(pi: ExtensionAPI) {
 	});
 }
 
-export function readFlags(pi: Pick<ExtensionAPI, "getFlag">): Flags {
+type Env = Readonly<Record<string, string | undefined>>;
+
+/**
+ * Each flag can also come from an environment variable, such as `PI_AGY_MODE` for
+ * `--agy-mode`. A host that runs Pi in its own process, such as an Agent Host
+ * Protocol server, has no command line to pass the flag on. A flag given on the
+ * command line wins.
+ */
+export function readFlags(pi: Pick<ExtensionAPI, "getFlag">, env: Env = process.env): Flags {
+	const read = (name: string) => pi.getFlag(name) ?? env[`PI_${name.toUpperCase().replaceAll("-", "_")}`];
+	const mcp = read("agy-mcp");
 	return flagsSchema.parse({
-		agent: pi.getFlag("agy-agent"),
-		mode: pi.getFlag("agy-mode"),
-		directories: pi.getFlag("agy-dir"),
-		mcp: pi.getFlag("agy-mcp"),
+		agent: read("agy-agent"),
+		mode: read("agy-mode"),
+		directories: read("agy-dir"),
+		mcp: typeof mcp === "string" ? ["1", "true"].includes(mcp.trim().toLowerCase()) : mcp,
 	});
 }

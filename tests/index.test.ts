@@ -3,7 +3,7 @@ import { stripVTControlCharacters } from "node:util";
 
 import { initTheme, type ToolDefinition } from "@earendil-works/pi-coding-agent";
 import type { Component } from "@earendil-works/pi-tui";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 import { PROVIDER, readCatalog } from "../src/catalog.ts";
 import { TOOL_NAME } from "../src/tool.ts";
@@ -182,6 +182,13 @@ test("--agy-mode picks the starting mode, and an unknown one is reported", async
 	expect(notes()).toContain('warning: Antigravity has no "bogus" mode. Available: default, auto.');
 	expect(status("antigravity")).toBe("agy mode: default");
 	expect(said(unknown.assistants().at(-1))).toBe("echo: hello");
+});
+
+test("PI_AGY_MODE picks the starting mode when Pi was started without --agy-mode", async () => {
+	vi.stubEnv("PI_AGY_MODE", "auto");
+	const chosen = await start();
+	await chosen.session.prompt("hello");
+	expect((await chosen.stop()).config).toStrictEqual([["mode", "auto"]]);
 });
 
 test("with the mirror tool turned off, the agent's tool calls become notices", async () => {

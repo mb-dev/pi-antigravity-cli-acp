@@ -122,6 +122,7 @@ A mode decides how often Antigravity asks you first. The modes belong to Antigra
 - Type `/agy mode` to pick a mode from a list.
 - Type `/agy mode auto` to set the mode named `auto`.
 - Start Pi with `--agy-mode auto` to begin in that mode.
+- Or set `PI_AGY_MODE=auto` in the environment Pi starts in.
 
 Pi shows the mode at the bottom of the screen.
 
@@ -161,6 +162,8 @@ You add these when you start Pi.
 | `--agy-mode <mode>`  | Picks the mode for new Antigravity chats.                                                              |
 | `--agy-dir <dirs>`   | Lets Antigravity work in more folders. Separate them the way `PATH` does, with `:` on macOS and Linux. |
 | `--agy-mcp`          | Gives Antigravity the MCP servers you set up in Pi. Read [MCP servers](#mcp-servers) below.            |
+
+Each setting can also come from an environment variable named after it: `PI_AGY_AGENT`, `PI_AGY_MODE`, `PI_AGY_DIR` and `PI_AGY_MCP` (`1` or `true`). Use them when something else starts Pi for you and you cannot add the settings, such as an Agent Host Protocol server. A setting you add when you start Pi wins.
 
 | `--agy-agent` | Which Antigravity                                                              |
 | ------------- | ------------------------------------------------------------------------------ |
